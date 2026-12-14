@@ -1,0 +1,34 @@
+# Large binary files
+*.blend
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.mp4
+*.mov
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# Logs
+*.log

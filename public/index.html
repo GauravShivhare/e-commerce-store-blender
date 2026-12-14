@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f6f1">
+  <title>Mera Kapda — The Boutique</title>
+  <link rel="icon" href="/art/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">{"imports":{"three":"/vendor/three.module.min.js","three/addons/":"/vendor/"}}</script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="/" aria-label="Mera Kapda home"><img src="/art/mark.svg" alt="">Mera Kapda</a>
+    <nav aria-label="Main navigation">
+      <button class="nav-link current" id="nav-boutique" aria-current="page">Boutique</button>
+      <button class="nav-link" id="nav-collection">Collection</button>
+    </nav>
+    <button class="studio-link" id="nav-studio"><span data-icon="studio"></span><span>Garment studio</span></button>
+  </header>
+  <main>
+    <div class="experience">
+      <aside class="directory">
+        <div class="intro">
+          <div class="kicker"><span class="rule"></span> Virtual showroom</div>
+          <h1>The <em>Boutique</em></h1>
+          <p>Step inside Mera Kapda. Walk the aisles or go straight to a collection.</p>
+          <button class="primary" id="enter"><span>Enter the boutique</span><span data-icon="arrow"></span></button>
+        </div>
+        <section class="dept-area" aria-labelledby="dept-heading">
+          <h2 class="mini" id="dept-heading">Store directory</h2>
+          <div id="departments"></div>
+        </section>
+        <button class="plan-link" id="open-plan"><span data-icon="plan"></span>Floor plan &amp; reference<span data-icon="upRight"></span></button>
+      </aside>
+      <section class="view-wrap" aria-label="Interactive boutique">
+        <div class="viewport" id="viewport">
+          <div id="canvas-slot"></div>
+          <div class="view-top">
+            <div class="view-badge"><i></i><span id="mode-badge">3D overview</span></div>
+            <button id="expand" class="tool square" aria-label="Expand viewer" title="Expand viewer"><span data-icon="expand"></span></button>
+          </div>
+          <div class="loading" id="load-state" role="status">Opening the showroom…</div>
+          <div class="walk-map" id="walk-map" hidden>
+            <button id="map-toggle" aria-controls="map-canvas" aria-expanded="true" title="Show or hide the walking map"><span data-icon="plan"></span>Map</button>
+            <canvas id="map-canvas" width="222" height="438" aria-label="Walking map. Select an open aisle to walk there." title="Choose a point on the floor to walk there"></canvas>
+          </div>
+          <div id="walk-pad" class="walk-pad" hidden aria-label="Movement controls">
+            <button data-step="KeyW" aria-label="Walk forward">↑</button><button data-step="KeyA" aria-label="Step left">←</button><button data-step="KeyS" aria-label="Walk backward">↓</button><button data-step="KeyD" aria-label="Step right">→</button>
+          </div>
+          <div class="view-bottom">
+            <button class="tool camera-mode" id="switch-view"><span data-icon="foot"></span><span>Walk inside</span></button>
+            <button class="tool" id="cancel-route" hidden>Stop walking</button>
+            <div class="tools" id="orbit-tools">
+              <button aria-label="Zoom out" title="Zoom out" id="zoom-out"><span data-icon="minus"></span></button>
+              <button aria-label="Zoom in" title="Zoom in" id="zoom-in"><span data-icon="plus"></span></button>
+              <button aria-label="Reset camera" title="Reset camera" id="reset"><span data-icon="reset"></span></button>
+            </div>
+          </div>
+        </div>
+        <div class="view-caption"><span><span data-icon="orbit"></span><span id="hint">Drag to orbit · Scroll to zoom</span></span><button id="help"><span data-icon="help"></span>Controls</button></div>
+      </section>
+    </div>
+    <footer class="specs"><div><span class="mini">Floor area</span><span>81.9 <small>m²</small></span></div><div><span class="mini">Footprint</span><span>13.70 × 5.98 <small>m</small></span></div><div><span class="mini">Fitting rooms</span><span>02</span></div><div class="footer-flower"><img src="/art/mark.svg" alt=""></div></footer>
+  </main>
+  <dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet-header"><h2 id="sheet-title"></h2><button class="icon-button" id="close-sheet" aria-label="Close dialog"><span data-icon="close"></span></button></div><div id="sheet-content"></div></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
